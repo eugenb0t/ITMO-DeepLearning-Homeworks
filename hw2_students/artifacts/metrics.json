@@ -1,0 +1,112 @@
+{
+  "track": "cv",
+  "model": "yolo26n.pt",
+  "revision": "ultralytics==8.4.202; sha256=9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "dataset": "Oxford-IIIT Pet head ROI, official source; 3,671 images with available XML boxes; CC BY-SA 4.0; https://www.robots.ox.ac.uk/~vgg/data/pets/",
+  "classes": [
+    "cat",
+    "dog"
+  ],
+  "n_train": 1666,
+  "n_val": 357,
+  "n_test": 358,
+  "validation": {
+    "map50": 0.9942470647757251,
+    "map50_95": 0.8898110838919233,
+    "precision": 0.9864160663888722,
+    "recall": 0.9804613935969868,
+    "per_class": {
+      "cat": {
+        "precision": 0.9790993507343688,
+        "recall": 0.9887005649717514,
+        "map50": 0.9941555750878955,
+        "map50_95": 0.9315594202464507
+      },
+      "dog": {
+        "precision": 0.9937327820433757,
+        "recall": 0.9722222222222222,
+        "map50": 0.9943385544635546,
+        "map50_95": 0.8480627475373959
+      }
+    }
+  },
+  "params_total": 2572280,
+  "baseline": {
+    "split": "test",
+    "coco_map50": 0.06479004784083155,
+    "heuristic_map50": 0.027855679394199993,
+    "heuristic_ap50_per_class": {
+      "cat": 0.025256379193360608,
+      "dog": 0.03045497959503938
+    }
+  },
+  "final": {
+    "map50": 0.995,
+    "map50_95": 0.8932479353164375,
+    "precision": 0.9957840881205513,
+    "recall": 0.9944132334581772,
+    "per_class": {
+      "cat": {
+        "precision": 0.9922913205095799,
+        "recall": 0.9943820224719101,
+        "map50": 0.995,
+        "map50_95": 0.9268910177649546
+      },
+      "dog": {
+        "precision": 0.9992768557315226,
+        "recall": 0.9944444444444445,
+        "map50": 0.995,
+        "map50_95": 0.8596048528679201
+      }
+    },
+    "custom_map50": 0.9943048600298316
+  },
+  "ablation": {
+    "change": "imgsz 640 -> 320",
+    "baseline": {
+      "imgsz": 640,
+      "map50": 0.9942470647757251,
+      "map50_95": 0.8898110838919233,
+      "train_time_sec": 1605.1
+    },
+    "ablated": {
+      "imgsz": 320,
+      "map50": 0.9935505871863034,
+      "map50_95": 0.8545931372578017,
+      "train_time_sec": 1235.49
+    }
+  },
+  "errors": {
+    "tp": 353,
+    "class": 2,
+    "localization": 0,
+    "background": 4,
+    "missed": 3
+  },
+  "device": "NVIDIA GeForce RTX 4070 SUPER",
+  "train_time_sec": 1605.1,
+  "fast_mode": false,
+  "train_args": {
+    "epochs": 60,
+    "imgsz": 640,
+    "batch": 8,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "patience": 15,
+    "cos_lr": true,
+    "cache": false,
+    "amp": true,
+    "close_mosaic": 10,
+    "mosaic": 0.5,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "seed": 42,
+    "plots": true,
+    "save": true
+  },
+  "run_times": {
+    "heuristic": 1.5725561999997808,
+    "train": 1605.1
+  }
+}
